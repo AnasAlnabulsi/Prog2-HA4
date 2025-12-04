@@ -1,6 +1,7 @@
 package htw.berlin.wi.prog2.data;
 
 import htw.berlin.wi.prog2.domain.Ingredient;
+import htw.berlin.wi.prog2.domain.IngredientBuilder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -14,14 +15,67 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MenuUtilsTest {
 
-    private final Ingredient gurken = new Ingredient("Gurken", new BigDecimal("0.01"), 1000);
-    private final Ingredient kaese = new Ingredient("Cheddar-Käse", new BigDecimal("0.02"), 2000);
-    private final Ingredient fleisch = new Ingredient("Rindfleisch", new BigDecimal("0.03"), 3000);
 
-    private final Map<Long, Ingredient> testMenu = Map.of(
-            42L, gurken,
-            66L, kaese,
-            17L, fleisch);
+// hier musste ich die Ingredient neu implementieren, weil Ingredient interface ist
+
+//    private final Ingredient fleisch = new Ingredient("Rindfleisch", new BigDecimal("0.03"), 3000);
+
+    private final Ingredient fleisch = new Ingredient() {
+        @Override
+        public String getName() {
+            return "Rindfleisch";
+        }
+
+        @Override
+        public BigDecimal getPrice() {
+            return new BigDecimal("0.03");
+        }
+
+        @Override
+        public int getCalories() {
+            return 3000;
+        }
+    };
+
+    //    private final Ingredient kaese = new Ingredient("Cheddar-Käse", new BigDecimal("0.02"), 2000);
+    private final Ingredient kaese = new Ingredient() {
+        @Override
+        public String getName() {
+            return "Cheddar-Käse";
+        }
+
+        @Override
+        public BigDecimal getPrice() {
+            return new BigDecimal("0.02");
+        }
+
+        @Override
+        public int getCalories() {
+            return 2000;
+        }
+    };
+
+    //    private final Ingredient gurken = new Ingredient("Gurken", new BigDecimal("0.01"), 1000);
+
+    private final Ingredient gurken = new Ingredient() {
+        @Override
+        public String getName() {
+            return "Gurken";
+        }
+
+        @Override
+        public BigDecimal getPrice() {
+            return new BigDecimal("0.01");
+        }
+
+        @Override
+        public int getCalories() {
+            return 1000;
+        }
+    };
+
+
+    private final Map<Long, Ingredient> testMenu = Map.of(42L, gurken, 66L, kaese, 17L, fleisch);
 
     @Test
     @DisplayName("should extract only the ingredient names from the Menu")
@@ -39,19 +93,14 @@ class MenuUtilsTest {
     @DisplayName("should select the ingredient name and invert the passed map, i.e. keys become values and values become keys")
     void focusOnNameAndInvert() {
         Map<String, Long> actual = MenuUtils.focusOnNameAndInvert(testMenu);
-        Map<String, Long> expected = Map.of(
-                "Gurken", 42L,
-                "Cheddar-Käse", 66L,
-                "Rindfleisch", 17L);
+        Map<String, Long> expected = Map.of("Gurken", 42L, "Cheddar-Käse", 66L, "Rindfleisch", 17L);
         assertEquals(expected, actual);
     }
 
     @Test
     @DisplayName("should get the ingredients from the passed menu in the stated quantities of the input map")
     void ingredientsFromIdAndCount() {
-        Map<Long, Integer> counts = Map.of(
-                66L, 1,
-                17L, 2);
+        Map<Long, Integer> counts = Map.of(66L, 1, 17L, 2);
 
         List<Ingredient> expected = List.of(kaese, fleisch, fleisch);
         List<Ingredient> actual = MenuUtils.ingredientsFromIdAndCount(counts, testMenu);
@@ -83,7 +132,23 @@ class MenuUtilsTest {
       wenn die übergebene Map der IDs und Mengen leer ist.
      */
     void ingredientsFromIdAndCount_empty() {
-        Ingredient ing = new Ingredient("X", new BigDecimal("0.1"), 10);
+        // hier musste ich die Ingredient neu implementieren, weil Ingredient interface ist.
+        Ingredient ing = new Ingredient() {
+            @Override
+            public String getName() {
+                return "x";
+            }
+
+            @Override
+            public BigDecimal getPrice() {
+                return new BigDecimal("0.1");
+            }
+
+            @Override
+            public int getCalories() {
+                return 10;
+            }
+        };
         Map<Long, Ingredient> articles = Map.of(1L, ing);
         List<Ingredient> actual = MenuUtils.ingredientsFromIdAndCount(Map.of(), articles);
         assertTrue(actual.isEmpty());

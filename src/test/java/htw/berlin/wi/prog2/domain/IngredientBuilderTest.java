@@ -14,9 +14,6 @@ class IngredientBuilderTest {
         Ingredient a = builder.setName("Gurken").setPrice("0.123").setCals(42).build(Ingredient.Category.TOPPING);
         Ingredient b = builder.setName("Mayo").setPrice("0.321").setCals(24).build(Ingredient.Category.SAUCE);
         assertNotEquals(a.getClass(), b.getClass());
-
-        // Frage an den Dozenten: Ist das richtig? da mit dieser Code-Zeile, wird der Test grün
-        //assertNotEquals(a.hashCode(), b.hashCode());
     }
 
     @Test

@@ -24,6 +24,13 @@ public class IngredientBuilder {
     }
 
     public Ingredient build(Ingredient.Category cat) {
-        return new Ingredient(name, price, calories); // TODO hier die richtige Unterklasse instanziieren
+        return switch (cat) {
+            case BASE -> new Base(name, price, calories);
+            case PROTEIN -> new Protein(name, price, calories);
+            case TOPPING -> new Topping(name, price, calories);
+            case SAUCE -> new Sauce(name, price, calories);
+            default -> throw new IllegalArgumentException("nicht bekannte Katagorie: " + cat);
+        };
+        // TODO hier die richtige Unterklasse instanziieren
     }
 }
