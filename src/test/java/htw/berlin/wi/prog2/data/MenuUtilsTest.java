@@ -1,29 +1,27 @@
 package htw.berlin.wi.prog2.data;
 
 import htw.berlin.wi.prog2.domain.Ingredient;
-import htw.berlin.wi.prog2.domain.IngredientBuilder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static htw.berlin.wi.prog2.domain.Ingredient.Category.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MenuUtilsTest {
 
-    private final IngredientBuilder builder = new IngredientBuilder();
-    private final Ingredient champignons = builder.setName("Gurken").setPrice("0.01").setCals(1000).build(TOPPING);
-    private final Ingredient mozzarella = builder.setName("Cheddar-Käse").setPrice("0.02").setCals(2000).build(TOPPING);
-    private final Ingredient schinken = builder.setName("Rindfleisch").setPrice("0.03").setCals(3000).build(PROTEIN);
+    private final Ingredient gurken = new Ingredient("Gurken", new BigDecimal("0.01"), 1000);
+    private final Ingredient kaese = new Ingredient("Cheddar-Käse", new BigDecimal("0.02"), 2000);
+    private final Ingredient fleisch = new Ingredient("Rindfleisch", new BigDecimal("0.03"), 3000);
 
     private final Map<Long, Ingredient> testMenu = Map.of(
-            42L, champignons,
-            66L, mozzarella,
-            17L, schinken);
+            42L, gurken,
+            66L, kaese,
+            17L, fleisch);
 
     @Test
     @DisplayName("should extract only the ingredient names from the Menu")
@@ -55,7 +53,7 @@ class MenuUtilsTest {
                 66L, 1,
                 17L, 2);
 
-        List<Ingredient> expected = List.of(mozzarella, schinken, schinken);
+        List<Ingredient> expected = List.of(kaese, fleisch, fleisch);
         List<Ingredient> actual = MenuUtils.ingredientsFromIdAndCount(counts, testMenu);
 
         Comparator<Ingredient> byName = Comparator.comparing(Ingredient::getName);
@@ -64,4 +62,32 @@ class MenuUtilsTest {
 
         assertEquals(expectedSorted, actualSorted);
     }
+
+
+    @Test
+    @DisplayName("focusOnNameAndInvert gibt bei leerer Eingabe eine leere Map zurück")
+    /*
+      Testet, ob die Methode focusOnNameAndInvert eine leere Map zurückgibt,
+      wenn die übergebene Map der Zutaten leer ist.
+     */
+    void focusOnNameAndInvert_empty() {
+        Map<String, Long> actual = MenuUtils.focusOnNameAndInvert(Map.of());
+        assertTrue(actual.isEmpty());
+    }
+
+
+    @Test
+    @DisplayName("ingredientsFromIdAndCount gibt bei leeren Mengen eine leere Liste zurück")
+    /*
+      Testet, ob die Methode ingredientsFromIdAndCount eine leere Liste zurückgibt,
+      wenn die übergebene Map der IDs und Mengen leer ist.
+     */
+    void ingredientsFromIdAndCount_empty() {
+        Ingredient ing = new Ingredient("X", new BigDecimal("0.1"), 10);
+        Map<Long, Ingredient> articles = Map.of(1L, ing);
+        List<Ingredient> actual = MenuUtils.ingredientsFromIdAndCount(Map.of(), articles);
+        assertTrue(actual.isEmpty());
+    }
+
+
 }

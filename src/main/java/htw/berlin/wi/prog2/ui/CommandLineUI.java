@@ -7,6 +7,7 @@ import htw.berlin.wi.prog2.domain.Ingredient;
 import htw.berlin.wi.prog2.parsing.ExtendableInputParser;
 import htw.berlin.wi.prog2.domain.BurgerBuilder;
 
+import java.math.RoundingMode;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -34,10 +35,14 @@ public class CommandLineUI {
             } else {
                 for (Ingredient ing : ingredients) builder.add(ing);
                 Burger burger = builder.build();
-                var comparator = Comparator.comparing(Ingredient::getName);
-                List<Ingredient> ingrSorted = ingredients.stream().sorted(comparator).collect(Collectors.toList());
-                inputLine = input.ask("In Ordnung. Dein Burger mit " + ingrSorted +
-                        " kostet " + burger.calculatePrice() + " Euro. Willst du die Bestellung abschliessen?");
+                List<String> ingrNames = burger.getIngredientNames().stream()
+                        .sorted()
+                        .collect(Collectors.toList());
+
+                String price = burger.calculatePrice().setScale(2, RoundingMode.HALF_UP).toString();
+
+                inputLine = input.ask("In Ordnung. Dein Burger mit " + ingrNames +
+                        " kostet " + price + " Euro. Willst du die Bestellung abschliessen?");
             }
         }
         return inputLine;
