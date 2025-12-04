@@ -11,6 +11,8 @@ public interface Ingredient {
 
      int getCalories();
 
+    Category getCategory();
+
      enum Category {
         BASE,
         PROTEIN,

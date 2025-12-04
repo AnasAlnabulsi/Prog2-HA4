@@ -35,6 +35,11 @@ class MenuUtilsTest {
         public int getCalories() {
             return 3000;
         }
+
+        @Override
+        public Category getCategory() {
+            return Category.BASE;
+        }
     };
 
     //    private final Ingredient kaese = new Ingredient("Cheddar-Käse", new BigDecimal("0.02"), 2000);
@@ -53,6 +58,11 @@ class MenuUtilsTest {
         public int getCalories() {
             return 2000;
         }
+        @Override
+        public Category getCategory() {
+            return Category.TOPPING;
+        }
+
     };
 
     //    private final Ingredient gurken = new Ingredient("Gurken", new BigDecimal("0.01"), 1000);
@@ -71,6 +81,11 @@ class MenuUtilsTest {
         @Override
         public int getCalories() {
             return 1000;
+        }
+
+        @Override
+        public Category getCategory() {
+            return Category.TOPPING;
         }
     };
 
@@ -147,6 +162,10 @@ class MenuUtilsTest {
             @Override
             public int getCalories() {
                 return 10;
+            }
+            @Override
+            public Category getCategory() {
+                return Category.BASE;
             }
         };
         Map<Long, Ingredient> articles = Map.of(1L, ing);

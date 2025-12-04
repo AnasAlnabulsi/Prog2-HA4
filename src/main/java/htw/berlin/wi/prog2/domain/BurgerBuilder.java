@@ -51,7 +51,7 @@ public class BurgerBuilder {
         for (Ingredient ing : ingredients) {
             price = price.add(ing.getPrice());
             calories += ing.getCalories();
-            ingredientNames.add(ing.getName());
+            ingredientNames.add(ing.toString());
         }
         ingredients.clear();
 

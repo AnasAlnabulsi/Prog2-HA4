@@ -10,5 +10,12 @@ public class Topping extends AbstractIngredient{
         super(name, price, calories);
     }
 
-
+    @Override
+    public String toString() {
+        return getName() + " als Topping";
+    }
+    @Override
+    public Category getCategory() {
+        return Category.TOPPING;
+    }
 }

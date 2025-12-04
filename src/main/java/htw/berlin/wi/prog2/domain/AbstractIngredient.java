@@ -2,7 +2,7 @@ package htw.berlin.wi.prog2.domain;
 
 import java.math.BigDecimal;
 
-abstract class AbstractIngredient implements Ingredient{
+public abstract class AbstractIngredient implements Ingredient {
 
     private final String name;
     private final BigDecimal price;
