@@ -12,8 +12,7 @@ public class BurgerBuilder {
     private List<Ingredient> ingredients = new ArrayList<>();
 
     public enum CreationStyle {
-        PRECOMPUTED,
-        DYNAMICALLY_COMPUTED
+        PRECOMPUTED, DYNAMICALLY_COMPUTED
     }
 
     private CreationStyle creationStyle;
@@ -33,14 +32,18 @@ public class BurgerBuilder {
     }
 
     private void checkRules() {
-        if(ingredients.size() < 2) throw new IllegalBurgerException("Nicht genügend Zutaten");
+        if (ingredients.size() < 2) throw new IllegalBurgerException("Nicht genügend Zutaten");
 
         // TODO hier mit ingredient.getCategory() statt mit Menu.bases und Menu.sauces arbeiten
-        if(ingredients.stream().filter((ing) -> Menu.bases.containsValue(ing)).collect(Collectors.toList()).size() > 1)
-            throw new IllegalBurgerException("Zwei mal Brot-Basis in einem Burger geht nicht");
+        if (ingredients.size() < 2) throw new IllegalBurgerException("Nicht genügend Zutaten");
 
-        if(ingredients.stream().filter((ing) -> Menu.sauces.containsValue(ing)).collect(Collectors.toList()).size() < 1)
-            throw new IllegalBurgerException("Ein Burger braucht mindestens eine Sauce");
+        long baseCount = ingredients.stream().filter(ing -> ing.getCategory() == Ingredient.Category.BASE).count();
+
+        if (baseCount > 1) throw new IllegalBurgerException("Zwei mal Brot-Basis in einem Burger geht nicht");
+
+        long sauceCount = ingredients.stream().filter(ing -> ing.getCategory() == Ingredient.Category.SAUCE).count();
+
+        if (sauceCount < 1) throw new IllegalBurgerException("Ein Burger braucht mindestens eine Sauce");
     }
 
     private Burger buildPrecomputed() {
