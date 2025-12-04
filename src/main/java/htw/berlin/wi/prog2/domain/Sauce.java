@@ -9,7 +9,11 @@ public class Sauce extends AbstractIngredient{
     }
     @Override
     public String toString() {
-        return getName() + " als Sauce";
+        if (getName().equals("Mayo")) {
+            return "Mayo";
+        } else {
+            return getName() + " als Sauce";
+        }
     }
 
     @Override

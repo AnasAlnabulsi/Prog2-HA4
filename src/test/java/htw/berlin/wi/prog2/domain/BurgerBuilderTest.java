@@ -74,27 +74,24 @@ class BurgerBuilderTest {
     void testOneSauceIsEnough() {
         BurgerBuilder builder = new BurgerBuilder(BurgerBuilder.CreationStyle.PRECOMPUTED);
 
-        // Burger mit genau einer Sauce
         builder.add(new Base("Vollkorn", new BigDecimal("0.60"), 120));
         builder.add(new Protein("Rindfleisch", new BigDecimal("0.90"), 90));
         builder.add(new Sauce("Ketchup", new BigDecimal("0.30"), 40));
 
-        // Sollte KEINE Exception werfen
         assertDoesNotThrow(() -> builder.build());
     }
 
+    // Aufgabe 4
     @Test
     @DisplayName("Burger mit zwei Brot-Basen sollte Exception werfen")
     void testNoTwoBases() {
         BurgerBuilder builder = new BurgerBuilder(BurgerBuilder.CreationStyle.PRECOMPUTED);
 
-        // Zwei Brot-Basen hinzufügen
         builder.add(new Base("Vollkorn", new BigDecimal("0.60"), 120));
         builder.add(new Base("Ciabatta", new BigDecimal("0.70"), 100));
         builder.add(new Protein("Rindfleisch", new BigDecimal("0.90"), 90));
         builder.add(new Sauce("Ketchup", new BigDecimal("0.30"), 40));
 
-        // Sollte Exception werfen
         IllegalBurgerException exception = assertThrows(IllegalBurgerException.class,
                 () -> builder.build());
 

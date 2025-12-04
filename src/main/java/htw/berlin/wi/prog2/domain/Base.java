@@ -15,7 +15,11 @@ public class Base extends AbstractIngredient {
     @Override
     public String toString() {
 
-        return getName() + "-Brot";
+        if (getName().equals("Brot")) {
+            return "Brot";
+        } else {
+            return getName() + "-Brot";
+        }
     }
 
     @Override
